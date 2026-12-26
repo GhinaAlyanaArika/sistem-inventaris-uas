@@ -13,18 +13,22 @@ sistem-terintegrasi-uas/
 ## Cara Menjalankan (Lokal)
 
 ### 1. Database MySQL / MariaDB
-Buat database kosong bernama `db_sistem_terintegrasi` (sesuai `backend/.env`), lalu pastikan layanan MySQL (XAMPP) aktif.
+Aktifkan MySQL di XAMPP, buat database `db_sistem_terintegrasi`,
+lalu import file `backend/db_sistem_terintegrasi.sql`.
 
 ### 2. Backend (`backend/`)
 ```powershell
 cd backend
-php artisan migrate:fresh --seed
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan jwt:secret
 php artisan storage:link
-php artisan serve
+php artisan serve --port=8000
 ```
 API berjalan di `http://localhost:8000`.
 
-### 3. Frontend (`frontend/`)
+### 3. Frontend (`frontend/`, terminal baru)
 ```powershell
 cd frontend
 npm install
@@ -36,8 +40,8 @@ Aplikasi React berjalan di `http://localhost:5173`.
 
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| Super Admin | `admin@tes.com` | `password123` |
-| Admin | `siti@tes.com` | `password123` |
+| Super Admin | `superadmin@tes.com` | `password123` |
+| Admin | `admin@tes.com` | `password123` |
 | Kasir | `kasir@tes.com` | `password123` |
 
 ## Daftar Endpoint REST API (`/api`)
