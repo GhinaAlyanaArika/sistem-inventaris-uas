@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page-bg: #FAF6F0;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #FFFBF5;
+  --color-border-soft: #E8DDD0;
+  --color-choco: #7A4F32;
+  --color-choco-dark: #5C3A23;
+  --color-choco-light: #A47B5B;
+  --color-butter: #FFE7B3;
+  --color-butter-strong: #F5C86A;
+  --color-blush: #FFD6E0;
+  --color-blush-strong: #F4A8BC;
+  --color-latte: #CDBBA7;
+  --font-family-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #FAF6F0;
+  color: #4A3323;
+  font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Fredoka', 'Nunito', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.93) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barGrowUp {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-page-in {
+  animation: fadeSlideIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pop-in {
+  animation: popCardIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-in {
+  animation: modalPopIn 0.34s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.22s ease-out both;
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.32s cubic-bezier(0.34, 1.35, 0.64, 1) both;
+}
+
+.animate-bar-up {
+  transform-origin: bottom;
+  animation: barGrowUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-soft-float {
+  animation: softFloat 3.6s ease-in-out infinite;
+}
+
+.card-soft {
+  background-color: #FFFFFF;
+  border: 1px solid #EDE2D5;
+  box-shadow: 0 6px 24px -6px rgba(141, 94, 60, 0.08), 0 2px 6px -1px rgba(141, 94, 60, 0.04);
+  transition: box-shadow 0.24s ease-out, border-color 0.24s ease-out, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-soft:hover {
+  box-shadow: 0 14px 32px -8px rgba(141, 94, 60, 0.14), 0 4px 12px -2px rgba(141, 94, 60, 0.06);
+  border-color: #DCCAB5;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCCAB5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4AE94;
+}
+
+@media print {
+  html, body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  body.printing-area * {
+    visibility: hidden;
+  }
+  body.printing-area #print-area,
+  body.printing-area #print-area * {
+    visibility: visible !important;
+  }
+  body.printing-area #print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 16px !important;
+  }
+}
